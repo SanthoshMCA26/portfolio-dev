@@ -4,5 +4,5 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   base: '/portfolio-dev/',
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
 })
