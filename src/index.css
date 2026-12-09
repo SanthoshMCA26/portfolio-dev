@@ -155,18 +155,15 @@ h1, h2, h3, .brand { font-family: var(--font-display); }
 .journey-description { max-width: 690px; margin-bottom: 0; color: var(--muted); font-size: .9rem; }
 
 .section-skills { background: linear-gradient(115deg, rgba(27,24,48,.68), rgba(32,28,59,.72)); }
-.skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .skill-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: rgba(15,14,27,.48); transition: transform .2s ease, border-color .2s ease; }
 .skill-card:hover { transform: translateY(-4px); border-color: var(--item-accent); }
-.skill-topline, .skill-meter-label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.skill-category, .skill-level { color: var(--muted); font-size: .72rem; }
-.skill-level { color: var(--item-accent); }
-.skill-card h3 { margin: 1.3rem 0 1.1rem; font-size: 1.15rem; }
-.skill-meter { height: 6px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.1); }
-.skill-meter span { display: block; width: var(--skill-value); height: 100%; border-radius: inherit; background: var(--item-accent); box-shadow: 0 0 14px color-mix(in srgb, var(--item-accent) 70%, transparent); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.2,.8,.2,1) .15s; }
-.is-visible .skill-meter span { transform: scaleX(1); }
-.skill-meter-label { margin-top: .65rem; color: var(--muted); font-size: .72rem; }
-.skill-meter-label strong { color: var(--item-accent); font-size: .78rem; }
+.skill-category { color: var(--muted); font-size: .72rem; }
+.skill-value-row { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.skill-card h3 { margin: 1rem 0 0; font-size: 1.15rem; }
+.skill-percentage { margin-top: 1rem; color: var(--teal); font-family: var(--font-display); font-size: .9rem; font-weight: 700; }
+.skill-meter { height: 4px; overflow: hidden; margin-top: 1rem; border-radius: 999px; background: rgba(255,255,255,.1); }
+.skill-meter span { display: block; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--teal), #9affdf); box-shadow: 0 0 12px rgba(47,222,196,.48); transform: scaleX(var(--skill-progress)); transform-origin: left; }
 .toolkit-panel { display: grid; grid-template-columns: .75fr 1.25fr; gap: 2rem; align-items: center; margin-top: 1.4rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: rgba(15,14,27,.34); }
 .toolkit-panel .eyebrow { margin-bottom: .3rem; }
 .toolkit-panel h3 { margin: 0; font-size: 1.25rem; }

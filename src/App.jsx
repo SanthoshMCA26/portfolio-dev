@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import portrait from '../images/santhosh.jpg';
 import pricingDashboard from '../images/dashboard1.png';
 import restaurantDashboard from '../images/dashboard.png';
@@ -18,23 +18,89 @@ const navigation = [
 ];
 
 const skills = [
-  { name: 'Power BI', level: 'Expert', value: 90, accent: 'coral', category: 'Analytics' },
-  { name: 'Python', level: 'Proficient', value: 82, accent: 'teal', category: 'Programming' },
-  { name: 'SQL', level: 'Proficient', value: 80, accent: 'amber', category: 'Analytics' },
-  { name: 'Excel', level: 'Proficient', value: 85, accent: 'violet', category: 'Analytics' },
+  { name: 'React.js', category: 'Frontend', accent: 'teal', value: 80 },
+  { name: 'JavaScript', category: 'Programming', accent: 'amber', value: 80 },
+  { name: 'HTML', category: 'Frontend', accent: 'coral', value: 90 },
+  { name: 'CSS', category: 'Frontend', accent: 'violet', value: 85 },
+  { name: 'Node.js', category: 'Backend', accent: 'teal', value: 70 },
+  { name: 'MongoDB', category: 'Database', accent: 'amber', value: 70 },
 ];
 
 const additionalSkills = [
-  'Pandas & NumPy',
-  'Matplotlib',
-  'HTML & CSS',
   'Bootstrap',
-  'JavaScript',
-  'Robotics & Automation',
-  'PCB Design',
-  'Embedded C',
-  'Java',
+  'Git & GitHub',
+  'Responsive Design',
+  'REST APIs',
+  'SQL',
 ];
+
+function useInView(threshold = 0.3) {
+  const ref = useRef(null);
+  const [isInView, setIsInView] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return undefined;
+
+    if (!('IntersectionObserver' in window)) {
+      setIsInView(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true);
+          observer.unobserve(element);
+        }
+      },
+      { threshold },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [threshold]);
+
+  return [ref, isInView];
+}
+
+function useCountUp(target, shouldStart, delay = 0, duration = 1700) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!shouldStart) return undefined;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCount(target);
+      return undefined;
+    }
+
+    let animationFrame;
+    const timeout = window.setTimeout(() => {
+      let startTime;
+      const animate = (timestamp) => {
+        if (startTime === undefined) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        // Ease out so the count settles smoothly at its target.
+        const easedProgress = 1 - (1 - progress) ** 3;
+        setCount(Math.round(target * easedProgress));
+
+        if (progress < 1) {
+          animationFrame = window.requestAnimationFrame(animate);
+        }
+      };
+
+      animationFrame = window.requestAnimationFrame(animate);
+    }, delay);
+
+    return () => {
+      window.clearTimeout(timeout);
+      if (animationFrame !== undefined) window.cancelAnimationFrame(animationFrame);
+    };
+  }, [delay, duration, shouldStart, target]);
+
+  return count;
+}
 
 const journey = [
   {
@@ -189,10 +255,10 @@ function Navbar() {
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
         if (visible) setActiveSection(visible.target.id);
       },
-      { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.1, 0.3] },
+      { rootMargin: '-25% 0px -65% 0px', threshold: 0 },
     );
 
     navigation.forEach(({ href }) => {
@@ -225,7 +291,10 @@ function Navbar() {
               className={activeSection === href.slice(1) ? 'nav-link active' : 'nav-link'}
               href={href}
               aria-current={activeSection === href.slice(1) ? 'location' : undefined}
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                setActiveSection(href.slice(1));
+                setMenuOpen(false);
+              }}
             >
               {label}
             </a>
@@ -255,7 +324,7 @@ function SectionHeading({ eyebrow, title, highlight, description }) {
 }
 
 function Hero() {
-  const roles = ['Data Analyst', 'Insight Storyteller', 'Web Developer'];
+  const roles = ['Software Developer', 'Full-Stack Developer', 'Web Developer'];
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
@@ -274,16 +343,16 @@ function Hero() {
         <div className="hero-copy reveal">
           <div className="hero-kicker">
             <span className="status-dot" />
-            Analytics-minded. Curious by design.
+            Software developer. Curious by design.
           </div>
           <h1>Hi, I’m <span>Santhosh M</span></h1>
-          <p className="hero-role" aria-label="Data Analyst">
+          <p className="hero-role" aria-label="Software Developer">
             <span className="role-word" key={roles[roleIndex]}>{roles[roleIndex]}</span>
             <span className="role-caret" aria-hidden="true" />
           </p>
           <p className="hero-description">
-            I turn raw data into actionable insights through dashboards, exploratory analysis,
-            and clear visual storytelling. I enjoy making complex information easier to use.
+            I build responsive web experiences and practical applications with modern
+            JavaScript tools. I enjoy turning ideas into clear, useful software.
           </p>
 
           <div className="hero-stats">
@@ -320,13 +389,13 @@ function Hero() {
           <div className="portrait-frame">
             <img src={portrait} alt="Portrait of Santhosh M" />
           </div>
-          <div className="floating-tag tag-data"><Icon name="chart" size={16} /> Data &amp; Insights</div>
-          <div className="floating-tag tag-python"><span className="tag-mark">Py</span> Python</div>
-          <div className="floating-tag tag-powerbi"><span className="tag-mark">▥</span> Power BI</div>
+          <div className="floating-tag tag-data"><Icon name="sparkle" size={16} /> Building for the web</div>
+          <div className="floating-tag tag-python"><span className="tag-mark">R</span> React.js</div>
+          <div className="floating-tag tag-powerbi"><span className="tag-mark">N</span> Node.js</div>
           <div className="availability-pill"><span className="status-dot" /> Open to opportunities</div>
           <div className="visual-caption">
             <Icon name="sparkle" size={16} />
-            Making data meaningful
+            Building useful software
           </div>
         </div>
       </div>
@@ -347,7 +416,7 @@ function About() {
           </div>
           <div className="about-image-note">
             <span className="status-dot" />
-            Curious by nature, analytical by habit
+            Curious by nature, builder by habit
           </div>
           <div className="about-image-decoration" aria-hidden="true">SM</div>
         </div>
@@ -355,27 +424,27 @@ function About() {
         <div className="about-copy reveal">
           <SectionHeading
             eyebrow="A little about me"
-            title="Turning questions into"
-            highlight="clear insights."
+            title="Building ideas into"
+            highlight="useful software."
           />
           <p>
-            I’m Santhosh, a Data Analyst with a strong foundation in data cleaning,
-            visualization, and exploratory analysis. Using Python, SQL, Power BI, and Excel,
-            I transform raw information into insights that support better decisions.
+            I’m Santhosh, a software developer interested in building responsive, user-friendly
+            web applications. I work with JavaScript, React, HTML, and CSS to create clear,
+            engaging interfaces.
           </p>
           <p>
-            I enjoy uncovering patterns, improving workflows, and building dashboards that tell
-            a clear story. I also bring a background in electronics and web development, which
-            helps me approach problems from both analytical and technical perspectives.
+            I’m also growing my full-stack skills with Node.js and MongoDB, and enjoy learning
+            how each part of an application works together. My background in electronics and
+            computer applications helps me approach problems with curiosity and care.
           </p>
           <div className="about-highlights">
             <div className="highlight-card">
               <span className="highlight-icon"><Icon name="chart" /></span>
-              <div><strong>Insight focused</strong><span>Useful analysis, clearly presented</span></div>
+              <div><strong>User focused</strong><span>Clear, responsive experiences</span></div>
             </div>
             <div className="highlight-card">
               <span className="highlight-icon"><Icon name="sparkle" /></span>
-              <div><strong>Always learning</strong><span>Curiosity across data and technology</span></div>
+              <div><strong>Always learning</strong><span>Growing across the software stack</span></div>
             </div>
           </div>
           <a className="text-link" href="#contact">Let’s connect <Icon name="arrow" size={17} /></a>
@@ -416,42 +485,58 @@ function Journey() {
   );
 }
 
-function Skills() {
+function SkillCard({ skill, index, shouldStart }) {
+  const count = useCountUp(skill.value, shouldStart, index * 120);
+
   return (
-    <section id="skills" className="section section-skills">
+    <article className={`skill-card accent-${skill.accent} reveal`}>
+      <div className="skill-topline">
+        <span className="skill-category">{skill.category}</span>
+      </div>
+      <div className="skill-value-row">
+        <h3>{skill.name}</h3>
+        <span className="skill-percentage">{count}%</span>
+      </div>
+      <div
+        className="skill-meter"
+        role="meter"
+        aria-label={`${skill.name} proficiency`}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow={count}
+      >
+        <span style={{ '--skill-progress': count / 100 }} />
+      </div>
+    </article>
+  );
+}
+
+function Skills() {
+  const [skillsRef, skillsInView] = useInView(0.3);
+
+  return (
+    <section id="skills" className="section section-skills" ref={skillsRef}>
       <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
         <SectionHeading
           eyebrow="Tools in my toolkit"
           title="Skills &"
-          highlight="strengths"
-          description="A mix of analytical, technical, and creative tools I use to solve problems."
+          highlight="technologies"
+          description="The technologies I use to build responsive web applications and explore full-stack development."
         />
         <div className="skills-grid">
-          {skills.map((skill) => (
-            <article className={`skill-card accent-${skill.accent} reveal`} key={skill.name}>
-              <div className="skill-topline">
-                <span className="skill-category">{skill.category}</span>
-                <span className="skill-level">{skill.level}</span>
-              </div>
-              <h3>{skill.name}</h3>
-              <div
-                className="skill-meter"
-                role="meter"
-                aria-label={`${skill.name} proficiency`}
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow={skill.value}
-              >
-                <span style={{ '--skill-value': `${skill.value}%` }} />
-              </div>
-              <div className="skill-meter-label"><span>Proficiency</span><strong>{skill.value}%</strong></div>
-            </article>
+          {skills.map((skill, index) => (
+            <SkillCard
+              key={skill.name}
+              skill={skill}
+              index={index}
+              shouldStart={skillsInView}
+            />
           ))}
         </div>
         <div className="toolkit-panel reveal">
           <div>
-            <p className="eyebrow">Also comfortable with</p>
-            <h3>More tools, more ways to build.</h3>
+            <p className="eyebrow">Also exploring</p>
+            <h3>Tools for building and shipping.</h3>
           </div>
           <div className="tool-tags">
             {additionalSkills.map((skill) => <span className="tool-tag" key={skill}>{skill}</span>)}
