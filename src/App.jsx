@@ -104,15 +104,6 @@ function useCountUp(target, shouldStart, delay = 0, duration = 1700) {
 
 const journey = [
   {
-    date: 'May – Aug 2026',
-    kind: 'Experience',
-    title: 'Operations Support Engineer',
-    organization: 'VVDN Technology · Chennai, Tamil Nadu',
-    description:
-      'Supported operational workflows and contributed to faster incident resolution through clear analysis and collaboration.',
-    accent: 'coral',
-  },
-  {
     date: '2026 – 2028',
     kind: 'Education',
     title: 'Master of Computer Applications',
@@ -120,6 +111,15 @@ const journey = [
     description:
       'Building on a computer science background with postgraduate study in software and applied computing.',
     accent: 'teal',
+  },
+  {
+    date: 'May – Aug 2026',
+    kind: 'Experience',
+    title: 'Operations Support Engineer',
+    organization: 'VVDN Technology · Chennai, Tamil Nadu',
+    description:
+      'Supported operational workflows and contributed to faster incident resolution through clear analysis and collaboration.',
+    accent: 'coral',
   },
   {
     date: '2023 – 2026',
@@ -367,7 +367,7 @@ function Hero() {
             </a>
             <a
               className="button button-outline"
-              href="https://drive.google.com/file/d/1GZAOPc47_vmZ4SPbWQ9FwGS1z_adj7tq/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1KG6Wn5l_txQTnt-bs2QuDmakAkZKftKC/view?usp=drive_link"
               target="_blank"
               rel="noreferrer"
             >
