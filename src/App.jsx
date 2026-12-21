@@ -164,7 +164,7 @@ const projects = [
     tags: ['HTML', 'CSS', 'JavaScript'],
     accent: 'violet',
     demo: 'https://dlms.genzdev.online/',
-    source: 'https://github.com/SanthoshMCA26/Digital_llibary_management',
+    source: 'https://github.com/SanthoshMCA26/Digital_Libary_management',
   },
   {
     title: 'Eye Ball Moment',
